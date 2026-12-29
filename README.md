@@ -16,8 +16,6 @@ Open the publisher’s article page and click its PDF download button as usual. 
 
 If the PDF opens in Chrome’s built-in viewer, keep the article page open when you click **Download**. Chrome keeps its usual filename when the extension cannot confidently match the PDF or find enough citation information. Duplicate names can receive a counter from Chrome.
 
-Live renaming was confirmed in Chrome on ScienceDirect and other publisher pages. Coverage depends on publisher metadata and download behavior. Edge and the built-in PDF viewer’s separate **Download** action have not been verified live.
-
 ## PubMed Central downloads
 
 For articles with a free full-text copy on PubMed Central (PMC), open the PMC article and click its **PDF** link. With Chrome set to **Download PDFs**, this flow was verified on a live PMC article. If Chrome opens the PDF in its built-in viewer, the viewer’s separate **Download** action remains unverified.
@@ -25,6 +23,9 @@ For articles with a free full-text copy on PubMed Central (PMC), open the PMC ar
 ## Troubleshoot one download
 
 In Chrome’s **Extensions** menu, open **Rename Journal PDFs** and select **Trace next download**. Retry the download, then reopen the popup to see the report. It records status flags and counts only. The extension reads citation information locally, and the report stays in the browser session.
+
+## Limitations
+Live renaming was confirmed in Chrome on ScienceDirect, PubMed Central and some publisher pages. However, the add-on coverage depends on publisher metadata and download behavior. Edge and the built-in PDF viewer’s separate **Download** action have not been verified live.
 
 ## License
 
