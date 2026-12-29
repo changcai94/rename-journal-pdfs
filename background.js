@@ -23,7 +23,14 @@ function articleFilename(downloadUrls, referrer, scienceDirectPii) {
     return hostname === 'pdf.sciencedirectassets.com' && pathname.endsWith('/1-s2.0-' + pii + '/main.pdf');
   }));
 
-  if ((!pdf || !matches(pdf)) && !scienceDirectMatch) {
+  const tandfDoi = location.origin === 'https://www.tandfonline.com'
+    && location.pathname.match(/^\/doi\/(?:abs\/|full\/)?(10\.\d+\/[^/]+)\/?$/i)?.[1].toLowerCase();
+  const tandfMatch = tandfDoi && downloadUrls.some((url) => {
+    const { origin, pathname } = new URL(url);
+    return origin === location.origin && pathname.toLowerCase() === '/doi/pdf/' + tandfDoi;
+  });
+
+  if ((!pdf || !matches(pdf)) && !scienceDirectMatch && !tandfMatch) {
     if (location.href.split('#')[0] !== referrer) return;
     const pdfLinks = Array.from(document.links).filter((link) =>
       /^(?:(?:download|view|read|full[- ]text)\s+(?:the\s+)?(?:article\s+)?)?pdf$/i
