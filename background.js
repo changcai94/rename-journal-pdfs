@@ -51,10 +51,25 @@ function articleFilename(downloadUrls, referrer, scienceDirectPii) {
     : author.replace(/\s+(?:Jr\.?|Sr\.?|II|III|IV)$/i, '').split(/\s+/).at(-1));
 
   const words = (value) => value.normalize('NFC').match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[-’'][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu) || [];
-  const stop = /^(?:a|an|the|of|in|on|for|and|or|to|with|by|from|at|is|are|as|between|among|association|associations|effect|effects|impact|study|analysis|review)$/i;
-  const keywords = meta('citation_keywords') || meta('keywords') || '';
-  const keyword = words(keywords.split(/[,;]/)[0]).filter((word) => !stop.test(word)).slice(0, 4);
-  const topic = keyword.length ? keyword : words(title).filter((word) => !stop.test(word)).slice(0, 3);
+  // English word cues rank topic phrases without sending article metadata to a service.
+  const separator = /\b(?:of|in|on|for|and|or|to|with|by|from|at|is|are|as|between|among|using)\b|[:;,.!?]/i;
+  const filler = /^(?:a|an|the|approach|estimation|association|associations|effect|effects|impact|study|analysis|review|research|methods?|results?|articles?|journals?|science|introduction)$/i;
+  const qualifier = /^(?:chronic|acute|long-term|short-term|novel|new)$/i;
+  const topicWords = (value) => {
+    const phrase = words(value).filter((word) => !filler.test(word));
+    while (phrase.length && qualifier.test(phrase[0])) phrase.shift();
+    return phrase;
+  };
+  const titlePhrases = title.split(separator).map(topicWords).filter((phrase) => phrase.length);
+  const titleTerms = new Set(titlePhrases.flat().map((word) => word.toLowerCase()));
+  const overlap = (phrase) => phrase.filter((word) => titleTerms.has(word.toLowerCase())).length;
+  const keywordPhrases = (value) => (value || '').split(/[,;]/).map(topicWords).filter((phrase) => phrase.length);
+  const articleKeywords = keywordPhrases(meta('citation_keywords'));
+  const pageKeywords = keywordPhrases(meta('keywords')).filter((phrase) => overlap(phrase) === phrase.length);
+  const keywords = [...articleKeywords, ...pageKeywords];
+  keywords.sort((left, right) => overlap(right) - overlap(left));
+  const titleTopic = titlePhrases.find((phrase) => phrase.length >= 2) || titlePhrases[0] || [];
+  const topic = keywords.length ? keywords[0].slice(0, 4) : titleTopic.slice(0, 3);
   const safeSurname = words(surname).join('-').slice(0, 50);
   if (safeSurname && topic.length) {
     return { metadata, filename: year + '_' + safeSurname + '_' + topic.join('-').slice(0, 72) + '.pdf' };
