@@ -1,2 +1,2 @@
 # rename-journal-pdfs
-I am tired of rename the papers myself, and maybe you are too. 
+I am tired of renaming the papers myself, and maybe you are too. 
