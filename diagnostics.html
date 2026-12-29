@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Rename Journal PDFs</title>
+<style>
+  body { font: 14px system-ui, sans-serif; width: 310px; margin: 16px; }
+  h1 { font-size: 16px; }
+  button { padding: 6px 10px; }
+  textarea { box-sizing: border-box; width: 100%; margin-top: 12px; }
+</style>
+<h1>Download diagnostic</h1>
+<p id="status" role="status"></p>
+<button id="arm" type="button" disabled>Trace next download</button>
+<textarea id="report" aria-label="Diagnostic report" rows="6" readonly hidden></textarea>
+<script src="diagnostics.js"></script>
+</html>
