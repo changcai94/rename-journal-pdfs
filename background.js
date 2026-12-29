@@ -144,7 +144,12 @@ function determineFilename(item, suggest, tracing) {
     report('lookup timed out');
     suggest();
   }, 1200);
-  suggestedFilename(item, scienceDirectPii, trace).catch(() => {
+  suggestedFilename(item, scienceDirectPii, trace).then(async (filename) => {
+    // Chrome can briefly replace the PMC article document when opening a direct PDF download.
+    if (filename || !/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/pdf\/[^/?#]+\.pdf(?:[?#]|$)/i.test(item.url)) return filename;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    if (pending) return suggestedFilename(item, scienceDirectPii, trace);
+  }).catch(() => {
     if (trace) trace.lookupFailed = true;
   }).then((filename) => {
     if (!pending) return;

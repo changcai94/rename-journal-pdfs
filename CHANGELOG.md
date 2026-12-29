@@ -1,5 +1,9 @@
 # Changelog
 
+## PubMed Central direct downloads
+
+- Retry the citation lookup once if Chrome temporarily switches away from the article while starting a direct PDF download.
+
 ## Topic-based PDF filenames
 
 - Rank article keywords by how closely they match the title.
