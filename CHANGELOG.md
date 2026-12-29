@@ -1,6 +1,6 @@
 # Changelog
 
-## Taylor & Francis reader downloads
+## Taylor & Francis-type reader downloads
 
 - When publisher has a separate built-in reading window where download can be initiated, the add-on can fail. I am working on this. Instead, you can try download directly from PubMed Central direct downloads. 
 
